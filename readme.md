@@ -1,6 +1,6 @@
 
 ## SecurityBlog
-Spring Boot + Next.js로 만든 JWT 인증 게시판입니다. 회원가입·로그인, 게시글 CRUD,
+Spring Boot + Next.js로 만든 JWT 인증 게시판입니다. 회원가입·로그인·로그아웃, 게시글 CRUD,
 페이지네이션을 구현했습니다.
 
 #### overview
