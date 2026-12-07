@@ -36,6 +36,7 @@ public class PublicController {
 
     //로그인 부분은 직접 커스터마이징하는 것이 맞고,
     // 스프링 기본 로그인 페이지(http://localhost:8080/login)는 이제 더 이상 사용하지 않습니다.
+    @PostMapping("/login")
     public ResponseEntity<String> login(@RequestBody SignupRequest req) {
         if (req.username() == null || !userDetailsManager.userExists(req.username())) {
             return ResponseEntity.status(401).body("아이디가 존재하지 않습니다.");
@@ -48,7 +49,6 @@ public class PublicController {
 
         return ResponseEntity.ok(jwtUtil.createToken(req.username()));
     }
-
 
     // 전체 게시글 목록 조회
     @GetMapping("/posts")
