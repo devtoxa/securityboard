@@ -41,7 +41,7 @@ export const useAuthStore = create<AuthStore>((set) => ({
   logout: async () => {
     const token = localStorage.getItem("token");
     if (token) {
-      await fetch("/api/public/logout", {
+      await fetch("/api/user/logout", {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
       }).catch(() => { }); // 네트워크 오류가 나더라도 로컬 로그아웃은 진행
