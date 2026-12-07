@@ -1,50 +1,62 @@
 import { create } from "zustand";
 
-const API = "";
-
 interface AuthStore {
-    username: string | null;
-    signup: (username: string, password: string) => void;
-    login: (username: string, password: string) => void;
-    logout: () => void;
-    checkAuth: () => void;
+  username: string | null;
+  signup: (username: string, password: string) => void;
+  login: (username: string, password: string) => void;
+  logout: () => void;
+  checkAuth: () => void;
 }
 
 export const useAuthStore = create<AuthStore>((set) => ({
-    username: null,
+  username: null,
 
-    signup: (username, password) => {
-        fetch(`${API}/api/public/signup`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ username, password }),
-        })
-            .then((res) => res.text())
-            .then((msg) => alert(msg));
-    },
+  signup: (username, password) => {
+    fetch("/api/public/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password }),
+    })
+      .then((res) => res.text())
+      .then((msg) => alert(msg));
+  },
 
-    login: (username, password) => {
-        fetch(`${API}/login`, {
-            method: "POST",
-            body: new URLSearchParams({ username, password }),
-            credentials: "include",
-        }).then((res) => {
-            if (res.ok) set({ username });
-            else alert("로그인 실패");
+  login: (username, password) => {
+    fetch("/api/public/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password }),
+    }).then((res) => {
+      if (res.ok) {
+        res.text().then((token) => {
+          localStorage.setItem("token", token);
+          set({ username });
         });
-    },
+      } else {
+        res.text().then((msg) => alert(msg || "로그인 실패"));
+      }
+    });
+  },
 
-    logout: () => {
-        fetch(`${API}/logout`, { method: "POST", credentials: "include" }).then(() =>
-            set({ username: null })
-        );
-    },
+  logout: () => {
+    localStorage.removeItem("token");
+    set({ username: null });
+  },
 
-    checkAuth: () => {
-        fetch(`${API}/api/user/me`, { credentials: "include" })
-            .then((res) => (res.ok ? res.text() : null))
-            .then((text) =>
-                set({ username: text ? text.replace("로그인한 사용자: ", "") : null })
-            );
-    },
+  checkAuth: () => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      set({ username: null });
+      return;
+    }
+
+    fetch("/api/user/me", {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => (res.ok ? res.text() : null))
+      .then((text) => {
+        if (!text) localStorage.removeItem("token");
+        set({ username: text ? text.replace("로그인한 사용자: ", "") : null });
+      });
+  },
 }));
