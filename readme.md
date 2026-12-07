@@ -1,5 +1,3 @@
-# github
-- https://github.com/devtoxa/SecurityBoard
 
 ## SecurityBlog
 Spring Boot + Next.js로 만든 JWT 인증 게시판입니다. 회원가입·로그인, 게시글 CRUD,
