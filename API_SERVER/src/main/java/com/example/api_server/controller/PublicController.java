@@ -1,7 +1,8 @@
 package com.example.api_server;
 
-
 import com.example.api_server.dto.SignupRequest;
+import com.example.api_server.entity.Post;
+import com.example.api_server.service.PostService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.userdetails.User;
@@ -10,15 +11,18 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.JdbcUserDetailsManager;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/public")
 @RequiredArgsConstructor
 public class PublicController {
+
     private final JdbcUserDetailsManager userDetailsManager;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
+    private final PostService postService;
 
-    // 회원가입
     @PostMapping("/signup")
     public String signup(@RequestBody SignupRequest req) {
         if (req.username() == null || req.username().isBlank() || req.password() == null || req.password().isBlank()) {
@@ -28,14 +32,16 @@ public class PublicController {
             return "이미 존재하는 아이디입니다.";
         }
 
-        UserDetails user = User.builder().username(req.username()).password(passwordEncoder.encode(req.password())).roles("USER").build();
+        UserDetails user = User.builder()
+                .username(req.username())
+                .password(passwordEncoder.encode(req.password()))
+                .roles("USER")
+                .build();
 
         userDetailsManager.createUser(user);
         return "회원가입 완료: " + req.username();
     }
 
-    //로그인 부분은 직접 커스터마이징하는 것이 맞고,
-    // 스프링 기본 로그인 페이지(http://localhost:8080/login)는 이제 더 이상 사용하지 않습니다.
     @PostMapping("/login")
     public ResponseEntity<String> login(@RequestBody SignupRequest req) {
         if (req.username() == null || !userDetailsManager.userExists(req.username())) {
@@ -50,9 +56,13 @@ public class PublicController {
         return ResponseEntity.ok(jwtUtil.createToken(req.username()));
     }
 
-    // 전체 게시글 목록 조회
     @GetMapping("/posts")
-    public String getPosts() {
-        return "누구나 볼 수 있는 게시글 목록";
+    public List<Post> getPosts() {
+        return postService.getAllPosts();
+    }
+
+    @GetMapping("/posts/{id}")
+    public ResponseEntity<Post> getPost(@PathVariable Long id) {
+        return ResponseEntity.ok(postService.getPost(id));
     }
 }
