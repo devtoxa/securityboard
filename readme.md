@@ -1,3 +1,6 @@
+# github
+- https://github.com/devtoxa/SecurityBoard
+
 ## SecurityBlog
 Spring Boot + Next.js로 만든 JWT 인증 게시판입니다. 회원가입·로그인, 게시글 CRUD,
 페이지네이션을 구현했습니다.
@@ -22,7 +25,7 @@ Spring Boot + Next.js로 만든 JWT 인증 게시판입니다. 회원가입·로
 | `GET` | `/api/public/posts/{id}` | - | 게시글 상세 |
 | `GET` | `/api/user/me` | JWT | 내 정보 |
 | `POST` | `/api/user/posts` | JWT | 게시글 작성 |
-| `POST` | `/api/user/logout` | - | 로그아웃 |
+| `POST` | `/api/user/logout` |  | 로그아웃 |
 | `PUT` | `/api/user/posts/{id}` | JWT | 게시글 수정 (본인 글만) |
 | `DELETE` | `/api/user/posts/{id}` | JWT | 게시글 삭제 (본인 글만) |
 
