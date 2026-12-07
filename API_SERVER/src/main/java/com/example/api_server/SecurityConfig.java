@@ -53,7 +53,6 @@ public class SecurityConfig {
                 .authenticationEntryPoint((req, res, e) -> res.setStatus(HttpServletResponse.SC_UNAUTHORIZED))
         );
 
-        http.formLogin(Customizer.withDefaults());
         return http.build();
     }
     @Bean

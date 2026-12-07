@@ -5,7 +5,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/member")
+@RequestMapping("/api/user")
 @PreAuthorize("isAuthenticated()") // 이 컨트롤러의 모든 API는 로그인 필수
 public class UserController {
     // 내 정보 확인
