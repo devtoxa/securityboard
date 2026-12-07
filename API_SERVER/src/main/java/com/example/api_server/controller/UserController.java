@@ -44,4 +44,9 @@ public class UserController {
         postService.deletePost(id, auth.getName());
         return ResponseEntity.noContent().build();
     }
+    @PostMapping("/logout")
+    public ResponseEntity<String> logout() {
+        // Stateless JWT 방식이므로 서버 세션을 삭제할 필요 없이 성공 응답 반환
+        return ResponseEntity.ok("로그아웃 되었습니다.");
+    }
 }

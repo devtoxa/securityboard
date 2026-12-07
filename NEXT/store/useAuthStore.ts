@@ -38,9 +38,18 @@ export const useAuthStore = create<AuthStore>((set) => ({
     });
   },
 
-  logout: () => {
+  logout: async () => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      await fetch("/api/public/logout", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+      }).catch(() => { }); // 네트워크 오류가 나더라도 로컬 로그아웃은 진행
+    }
     localStorage.removeItem("token");
+    localStorage.removeItem("username");
     set({ username: null });
+    alert("로그아웃 되었습니다.");
   },
 
   checkAuth: () => {
