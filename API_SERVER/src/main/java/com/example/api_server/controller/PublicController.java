@@ -1,9 +1,13 @@
-package com.example.api_server;
+package com.example.api_server.controller;
 
+import com.example.api_server.JwtUtil;
 import com.example.api_server.dto.SignupRequest;
 import com.example.api_server.entity.Post;
 import com.example.api_server.service.PostService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -57,8 +61,8 @@ public class PublicController {
     }
 
     @GetMapping("/posts")
-    public List<Post> getPosts() {
-        return postService.getAllPosts();
+    public Page<Post> getPosts(@PageableDefault(size = 5) Pageable pageable) {
+        return postService.getAllPosts(pageable);
     }
 
     @GetMapping("/posts/{id}")

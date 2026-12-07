@@ -4,6 +4,8 @@ import com.example.api_server.dto.PostRequest;
 import com.example.api_server.entity.Post;
 import com.example.api_server.repository.PostRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,7 +19,10 @@ import java.util.List;
 public class PostService {
 
     private final PostRepository postRepository;
-
+    // 1. 전체 목록 페이징 조회 (최신순)
+    public Page<Post> getAllPosts(Pageable pageable) {
+        return postRepository.findAllByOrderByIdDesc(pageable);
+    }
     // 1. 전체 목록 조회 (최신순)
     public List<Post> getAllPosts() {
         return postRepository.findAllByOrderByIdDesc();
