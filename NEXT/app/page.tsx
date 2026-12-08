@@ -43,7 +43,7 @@ export default function Home() {
   };
 
   return (
-    <main style={{ maxWidth: 500, margin: "20px auto" }}>
+    <main>
       <h1>Security Board</h1>
 
       {/* 1. 인증 영역 */}

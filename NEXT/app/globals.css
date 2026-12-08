@@ -1,0 +1,255 @@
+/* Security Board — 흑백 미니멀 스타일 */
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+}
+
+body {
+  color: #111111;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+}
+
+h1 {
+  margin: 0 0 36px;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+h3 {
+  margin: 32px 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #555555;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #e6e6e6;
+  margin: 32px 0;
+}
+
+/* 로그인 상태 줄 */
+main > p {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 14px 18px;
+  border: 1px solid #e6e6e6;
+  font-size: 15px;
+  color: #555555;
+}
+
+main > p b {
+  color: #111111;
+}
+
+main > p button {
+  margin-left: auto;
+}
+
+/* 로그인 / 회원가입 폼 */
+main > form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+main > form input {
+  flex: 1 1 170px;
+  width: auto;
+}
+
+/* 입력 요소 */
+input,
+textarea {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1px solid #d9d9d9;
+  border-radius: 0;
+  background: #ffffff;
+  color: #111111;
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #111111;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #aaaaaa;
+}
+
+textarea {
+  display: block;
+  min-height: 112px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* 버튼 */
+button {
+  padding: 9px 17px;
+  border: 1px solid #111111;
+  border-radius: 0;
+  background: #ffffff;
+  color: #111111;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  background: #111111;
+  color: #ffffff;
+}
+
+button[type="submit"] {
+  background: #111111;
+  color: #ffffff;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background: #333333;
+  border-color: #333333;
+}
+
+button:disabled {
+  border-color: #e4e4e4;
+  background: #ffffff;
+  color: #c4c4c4;
+  cursor: default;
+}
+
+/* 글 작성 / 수정 박스 */
+fieldset {
+  margin: 0 0 28px;
+  padding: 22px 24px 24px;
+  border: 1px solid #e6e6e6;
+}
+
+legend {
+  padding: 0 8px;
+  margin-left: -8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #666666;
+}
+
+fieldset form > div {
+  margin-bottom: 10px;
+}
+
+fieldset form button {
+  margin-right: 6px;
+}
+
+/* 상세 보기 */
+fieldset h3 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 2px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #111111;
+}
+
+fieldset h3 button {
+  flex: none;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+fieldset > small {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: #8a8a8a;
+}
+
+fieldset > p {
+  margin: 0 0 16px;
+  font-size: 15px;
+}
+
+fieldset > div {
+  display: flex;
+  gap: 8px;
+}
+
+/* 글 목록 */
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #e6e6e6;
+}
+
+li {
+  padding: 14px 4px;
+  border-bottom: 1px solid #eeeeee;
+  font-size: 15px;
+  transition: background 0.12s ease, padding-left 0.12s ease;
+}
+
+li:hover {
+  padding-left: 10px;
+  background: #fafafa;
+}
+
+li small {
+  color: #9a9a9a;
+  font-size: 13px;
+}
+
+/* 페이지네이션 */
+ul + div {
+  display: flex;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+ul + div button {
+  min-width: 38px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
